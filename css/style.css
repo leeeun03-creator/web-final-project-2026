@@ -688,6 +688,31 @@ body.dark-mode .theme-btn .moon {
   height: 236px;
 }
 
+/* ===== 메인: 예약 배너 ===== */
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto 160px;
+  padding: 48px 56px;
+  border-radius: 32px;
+  background: var(--banner);
+  color: #FFFFFF;
+}
+
+.banner-title {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.banner-desc {
+  margin-top: 8px;
+  color: #F6EADB;
+}
+
 /* 다크 모드 글자는 모바일 메뉴에서만 보일 것임 */
 .theme-text {
   display: none;
