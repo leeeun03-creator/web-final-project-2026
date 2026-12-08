@@ -98,3 +98,68 @@ body {
   color: var(--text);
 }
 
+/* ===== 공통 ===== */
+
+/* 버튼임 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--button);
+  color: var(--button-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn .arrow {
+  width: 18px;
+}
+
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border: 2px solid var(--brand);
+  border-radius: 999px;
+  color: var(--brand);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+/* 섹션 제목임 */
+.sec-label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: 1.68px;
+  color: var(--brand);
+}
+
+.sec-h2 {
+  margin-top: 8px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 52px;
+  letter-spacing: -0.8px;
+}
+
+.sec-desc {
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--text-muted);
+}
+
