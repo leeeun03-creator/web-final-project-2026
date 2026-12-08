@@ -854,6 +854,113 @@ body.dark-mode .theme-btn .moon {
   line-height: 30px;
 }
 
+/* ===== 예약: 신청서 폼 ===== */
+.form-box {
+  flex: 1;
+  padding: 48px;
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.form-title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: -0.56px;
+}
+
+.form-desc {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.form-row .field {
+  flex: 1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.field-label {
+  font-weight: 600;
+}
+
+.req {
+  color: var(--brand);
+}
+
+.sub {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* 입력칸임 */
+.input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.input::placeholder {
+  color: var(--border-strong);
+}
+
+.input:focus {
+  outline: none;
+  border: 2px solid var(--point-text);
+  padding: 0 15px;
+}
+
+select.input {
+  appearance: none;
+  background: var(--surface) url(../images/icon/down.svg) no-repeat right 16px center;
+  cursor: pointer;
+}
+
+#pickupDate {
+  background: var(--surface) url(../images/icon/calendar.svg) no-repeat right 16px center;
+  cursor: pointer;
+}
+
+textarea.input {
+  height: 120px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+textarea.input:focus {
+  padding: 13px 15px;
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+
 /* 다크 모드 글자는 모바일 메뉴에서만 보일 것임 */
 .theme-text {
   display: none;
