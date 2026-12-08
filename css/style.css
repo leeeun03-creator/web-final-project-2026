@@ -287,6 +287,41 @@ body.dark-mode .theme-btn .moon {
   display: none;
 }
 
+/* ===== 푸터 ===== */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 56px 120px;
+  background: var(--surface-2);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer .logo-img {
+  width: 36px;
+}
+
+.footer .logo-text {
+  font-size: 33px;
+  line-height: 28px;
+}
+
+.footer-desc,
+.footer-copy {
+  color: var(--text-muted);
+}
+
+.footer-info {
+  text-align: right;
+  line-height: 30px;
+}
+
 /* 다크 모드 글자는 모바일 메뉴에서만 보일 것임 */
 .theme-text {
   display: none;
