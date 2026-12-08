@@ -1390,6 +1390,109 @@ textarea.input:focus {
   }
 }
 
+/* ===== 반응형: 모바일 (767px 이하) ===== */
+@media (max-width: 767px) {
+  /* 헤더: 로고 + 햄버거만 보일 것임 */
+  .header {
+    height: 64px;
+    padding: 0 20px;
+    justify-content: space-between;
+  }
+
+  .logo-img {
+    width: 34px;
+  }
+
+  .logo-text {
+    font-size: 32px;
+  }
+
+  .menu-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 0 8px;
+  }
+
+  .menu-btn span {
+    height: 2px;
+    border-radius: 1px;
+    background: var(--text);
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  /* 메뉴 열리면 X 모양 될 것임 */
+  .menu-btn.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-btn.open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-btn.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* 메뉴는 숨겼다가 open 붙으면 보일 것임 */
+  .gnb {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px 16px;
+    background: var(--bg);
+  }
+
+  .gnb.open {
+    display: flex;
+  }
+
+  .gnb-list {
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+  }
+
+  .gnb-item a {
+    padding: 20px 8px;
+    border-bottom: 1px solid var(--border);
+    font-size: 18px;
+  }
+
+  .gnb-item a.active::after {
+    left: auto;
+    right: 8px;
+    bottom: 50%;
+    margin: 0 0 -3px;
+  }
+
+  .theme-btn {
+    justify-content: flex-start;
+    height: 56px;
+    margin-top: 24px;
+    padding: 0 20px;
+    border-radius: 16px;
+    background: var(--surface-2);
+  }
+
+  .theme-text {
+    display: block;
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+  }
+
+}
+
 /* 다크모드일 때 로고 밝은 색으로 바꿀 것임 */
 body.dark-mode .logo-img {
   content: url(../images/logo/symbol-dark.svg);
