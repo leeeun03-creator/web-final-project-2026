@@ -236,3 +236,64 @@ body {
   background: var(--point);
 }
 
+/* 다크모드 버튼임 */
+.theme-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+}
+
+.theme-btn .moon {
+  width: 20px;
+}
+
+.switch {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--border-strong);
+  transition: background 0.3s;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  transition: left 0.3s;
+}
+
+/* 다크모드일 때 스위치 켜질 것임 */
+body.dark-mode .switch {
+  background: var(--point);
+}
+
+body.dark-mode .switch::after {
+  left: 24px;
+}
+
+body.dark-mode .theme-btn .moon {
+  filter: invert(1);
+}
+
+/* 햄버거는 모바일에서만 보일 것임 */
+.menu-btn {
+  display: none;
+}
+
+/* 다크 모드 글자는 모바일 메뉴에서만 보일 것임 */
+.theme-text {
+  display: none;
+}
+
+/* 다크모드일 때 로고 밝은 색으로 바꿀 것임 */
+body.dark-mode .logo-img {
+  content: url(../images/logo/symbol-dark.svg);
+}
+
