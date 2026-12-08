@@ -993,6 +993,98 @@ textarea.input:focus {
   display: none;
 }
 
+/* 빵 고르기 버튼, 고른 빵 목록임 */
+.pick-btn {
+  padding: 0 16px;
+  background: var(--surface);
+}
+
+.pick-btn .icon {
+  width: 18px;
+}
+
+.pick {
+  display: none;
+  width: 100%;
+}
+
+.pick.show {
+  display: block;
+}
+
+.pick-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* 고른 빵 카드는 숨겼다가 show 붙으면 보일 것임 */
+.pick-item {
+  display: none;
+  height: 120px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--surface-2);
+}
+
+.pick-item.show {
+  display: flex;
+}
+
+.pick-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+}
+
+.pick-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.pick-name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.pick-num {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.pick-price {
+  color: var(--brand);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.pick-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.pick-count {
+  font-weight: 500;
+}
+
+.pick-sum {
+  color: var(--brand);
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.submit-btn {
+  width: 100%;
+  font-size: 18px;
+}
+
 /* 다크 모드 글자는 모바일 메뉴에서만 보일 것임 */
 .theme-text {
   display: none;
