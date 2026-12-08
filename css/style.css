@@ -163,3 +163,76 @@ body {
   color: var(--text-muted);
 }
 
+/* ===== 헤더 ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  height: 80px;
+  padding: 0 48px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo-img {
+  width: 40px;
+}
+
+.logo-text {
+  font-family: 'Dongle', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 30px;
+  letter-spacing: 1.4px;
+  color: var(--brand);
+}
+
+.gnb {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.gnb-list {
+  display: flex;
+  gap: 40px;
+  margin: 0 auto;
+}
+
+.gnb-item a {
+  position: relative;
+  display: block;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.gnb-item a:hover,
+.gnb-item a.active {
+  color: var(--text);
+}
+
+.gnb-item a.active {
+  font-weight: 600;
+}
+
+/* 지금 페이지 메뉴 아래 점임 */
+.gnb-item a.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--point);
+}
+
