@@ -137,6 +137,15 @@ function check(input, msg) {
   }
 }
 
+// 모달에서 고른 빵 개수 셀 것임
+function breadCount() {
+  let num = 0;
+  breads.forEach(function (bread) {
+    num = num + Number(bread.querySelector('.count').textContent);
+  });
+  return num;
+}
+
 form.addEventListener('submit', function (e) {
   e.preventDefault();
 
@@ -168,6 +177,29 @@ form.addEventListener('submit', function (e) {
     msg = '이메일 형식으로 입력해 주세요. (예: example@email.com)';
   }
   check(emailInput, msg);
+
+  // 문의 유형: 안 고르면 에러
+  msg = '';
+  if (typeInput.value === '') {
+    msg = '문의 유형을 선택해 주세요.';
+  }
+  check(typeInput, msg);
+
+  // 픽업 날짜: 안 고르면 에러
+  msg = '';
+  if (dateInput.value === '') {
+    msg = '픽업 날짜를 선택해 주세요.';
+  }
+  check(dateInput, msg);
+
+  // 빵: 예약은 1개 이상, 단체 주문은 10개 이상
+  msg = '';
+  if (typeInput.value === '예약' && breadCount() < 1) {
+    msg = '빵을 1개 이상 골라 주세요.';
+  } else if (typeInput.value === '단체 주문' && breadCount() < 10) {
+    msg = '단체 주문은 빵을 10개 이상 골라 주세요.';
+  }
+  check(pickBtn, msg);
 
 });
 // 다시 입력하면 빨간 표시 지울 것임
