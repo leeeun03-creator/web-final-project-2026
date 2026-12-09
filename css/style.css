@@ -435,6 +435,22 @@ body.dark-mode .theme-btn .moon {
   width: auto;
 }
 
+/* Swiper 점 모양 바꿀 것임 */
+.hero .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  margin: 0;
+  border-radius: 4px;
+  background: #FFFFFF;
+  opacity: 0.45;
+  transition: width 0.3s;
+}
+
+.hero .swiper-pagination-bullet-active {
+  width: 28px;
+  opacity: 1;
+}
+
 /* ===== 메인: 히스토리 ===== */
 .history {
   max-width: 1200px;
