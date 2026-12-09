@@ -19,3 +19,10 @@ gnbLinks.forEach(function (link) {
   });
 });
 
+// 다크모드임
+const themeBtn = document.querySelector('.theme-btn');
+const body = document.querySelector('body');
+
+themeBtn.addEventListener('click', function () {
+  body.classList.toggle('dark-mode');
+});
