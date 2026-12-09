@@ -117,3 +117,64 @@ function showPick() {
 // 처음엔 − 버튼 흐리게 할 것임
 updateModal();
 
+// 폼 검사임
+const form = document.querySelector('.form');
+const nameInput = document.querySelector('#name');
+const phoneInput = document.querySelector('#phone');
+const emailInput = document.querySelector('#email');
+const typeInput = document.querySelector('#type');
+const dateInput = document.querySelector('#pickupDate');
+
+// 에러 문구 있으면 칸에 error 붙이고 문구 바꿀 것임, 없으면 뗄 것임
+function check(input, msg) {
+  const field = input.parentElement;
+
+  if (msg !== '') {
+    field.classList.add('error');
+    field.querySelector('.msg').textContent = msg;
+  } else {
+    field.classList.remove('error');
+  }
+}
+
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  const name = nameInput.value;
+  const phone = phoneInput.value;
+  const email = emailInput.value;
+
+  // 이름: 빈칸 → 2글자 이상
+  let msg = '';
+  if (name === '') {
+    msg = '이름을 입력해 주세요.';
+  } else if (name.length < 2) {
+    msg = '이름은 2글자 이상 입력해 주세요.';
+  }
+  check(nameInput, msg);
+
+  // 연락처: 빈칸 → 010으로 시작하고 13글자 (010-0000-0000)
+  msg = '';
+  if (phone === '') {
+    msg = '연락처를 입력해 주세요.';
+  } else if (!phone.startsWith('010-') || phone.length !== 13) {
+    msg = '010-0000-0000 형식으로 입력해 주세요.';
+  }
+  check(phoneInput, msg);
+
+  // 이메일: 선택이라 썼을 때만 @랑 . 있는지 볼 것임
+  msg = '';
+  if (email !== '' && (!email.includes('@') || !email.includes('.'))) {
+    msg = '이메일 형식으로 입력해 주세요. (예: example@email.com)';
+  }
+  check(emailInput, msg);
+
+});
+// 다시 입력하면 빨간 표시 지울 것임
+const inputs = document.querySelectorAll('.form .input');
+
+inputs.forEach(function (input) {
+  input.addEventListener('input', function () {
+    input.parentElement.classList.remove('error');
+  });
+});
