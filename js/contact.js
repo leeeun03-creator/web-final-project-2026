@@ -201,7 +201,41 @@ form.addEventListener('submit', function (e) {
   }
   check(pickBtn, msg);
 
+  // 틀린 칸이 없으면 접수 완료 모달 열 것임
+  if (form.querySelector('.field.error') === null) {
+    openDone();
+  }
 });
+
+// 접수 완료 모달임
+const doneModal = document.querySelector('.done-modal');
+const okBtn = document.querySelector('.ok-btn');
+
+function openDone() {
+  showPick();
+  document.querySelector('.sum-name').textContent = nameInput.value;
+  document.querySelector('.sum-date').textContent = dateInput.value;
+  if (selectText.textContent === '') {
+    document.querySelector('.sum-bread').textContent = '선택 안 함';
+  } else {
+    document.querySelector('.sum-bread').textContent = selectText.textContent;
+  }
+  document.querySelector('.sum-total').textContent = pickSum.textContent;
+  doneModal.classList.add('open');
+}
+
+// 확인 누르면 닫고 신청서 비울 것임
+okBtn.addEventListener('click', function () {
+  doneModal.classList.remove('open');
+  form.reset();
+
+  breads.forEach(function (bread) {
+    bread.querySelector('.count').textContent = 0;
+  });
+  updateModal();
+  showPick();
+});
+
 // 다시 입력하면 빨간 표시 지울 것임
 const inputs = document.querySelectorAll('.form .input');
 
