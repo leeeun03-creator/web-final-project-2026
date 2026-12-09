@@ -13,12 +13,14 @@ pickBtn.addEventListener('click', function () {
 // 바깥 어두운 곳 누르면 닫을 것임
 breadModal.addEventListener('click', function (e) {
   if (e.target === breadModal) {
+    showPick();
     breadModal.classList.remove('open');
   }
 });
 
 // 선택 완료 누르면 고른 빵 보여 주고 닫을 것임
 doneBtn.addEventListener('click', function () {
+  showPick();
   breadModal.classList.remove('open');
 });
 
@@ -72,6 +74,44 @@ function updateModal() {
 
   selectNum.textContent = num + '개 선택';
   selectText.textContent = text;
+}
+
+// 신청서에 고른 빵 카드랑 합계 보여 줄 것임
+const pick = document.querySelector('.pick');
+const pickItems = document.querySelectorAll('.pick-item');
+const pickCount = document.querySelector('.pick-count');
+const pickSum = document.querySelector('.pick-sum');
+
+function showPick() {
+  let num = 0;
+  let sum = 0;
+
+  breads.forEach(function (bread, i) {
+    const n = Number(bread.querySelector('.count').textContent);
+    const item = pickItems[i];
+
+    // 1개 이상 고른 빵만 카드 보이고 수량, 금액 바꿀 것임
+    if (n > 0) {
+      num = num + n;
+      sum = sum + prices[i] * n;
+      item.classList.add('show');
+      item.querySelector('.pick-num').textContent = n + '개';
+      item.querySelector('.pick-price').textContent = prices[i] * n + '원';
+    } else {
+      item.classList.remove('show');
+    }
+  });
+
+  pickCount.textContent = '합계 (' + num + '개)';
+  pickSum.textContent = sum + '원';
+
+  // 고른 빵 있을 때만 보일 것임
+  if (num > 0) {
+    pick.classList.add('show');
+    pickBtn.parentElement.classList.remove('error');
+  } else {
+    pick.classList.remove('show');
+  }
 }
 
 // 처음엔 − 버튼 흐리게 할 것임
