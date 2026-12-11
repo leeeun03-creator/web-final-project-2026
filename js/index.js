@@ -22,3 +22,9 @@ const heroSwiper = new Swiper('.hero-swiper', {
     paginationBulletMessage: '{{index}}번 사진'
   }
 });
+
+// 스크롤하면 섹션이 아래에서 올라오게 할 것임 (AOS)
+AOS.init({
+  duration: 800,
+  once: true
+});
