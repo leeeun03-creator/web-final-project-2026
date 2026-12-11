@@ -81,3 +81,50 @@
   - 틀리면 입력칸 아래에 빨간 에러 문구
 - 라이브러리
   - 메인 히어로 Swiper, 문의 페이지 픽업 날짜 Flatpickr
+
+# 코드 설명
+
+## 문항 1. 다크모드 토글 흐름
+
+```js
+// js/main.js
+const themeBtn = document.querySelector('.theme-btn');
+const body = document.querySelector('body');
+
+themeBtn.addEventListener('click', function () {
+  body.classList.toggle('dark-mode');
+});
+```
+
+1. **이벤트**: 헤더의 `.theme-btn` 버튼을 `querySelector`로 찾아 `themeBtn`에 담고, `addEventListener`로 `click` 이벤트를 연결함
+2. **함수**: 버튼을 누르면 익명 함수가 실행되고, 그 안에서 `body.classList.toggle('dark-mode')`를 실행함
+3. **클래스 변화**: `toggle`은 body에 `dark-mode`가 없으면 붙이고, 있으면 뗌
+4. **CSS 연결**: `css/style.css`의 `:root`에 라이트 색 변수(`--bg`, `--text` 등)를 두고, `body.dark-mode`에 같은 변수를 다크 색으로 다시 정함. 요소들은 `var(--bg)`처럼 변수로 색을 쓰기 때문에 `dark-mode`가 붙으면 화면 색이 한 번에 바뀜
+
+```css
+:root { --bg: #FFF8EF; --text: #3B2A20; }
+body.dark-mode { --bg: #1C1A18; --text: #F3EEE8; }
+body { background: var(--bg); color: var(--text); }
+```
+
+## 문항 2. 반응형 영역: 모바일 헤더 메뉴
+
+```html
+<header class="header">
+  <a href="index.html" class="logo">...</a>
+  <nav class="gnb">
+    <ul class="gnb-list">...</ul>
+    <button type="button" class="theme-btn">...</button>
+  </nav>
+  <button type="button" class="menu-btn">...</button>
+</header>
+```
+
+- PC에선 `.header` 안에 로고, 메뉴(`.gnb`), 다크모드 버튼이 한 줄로 보이고 햄버거(`.menu-btn`)는 `display: none`으로 숨김
+- `@media (max-width: 767px)`에서 바뀌는 속성
+  - `.header`: `height` 80px → 64px, `justify-content: space-between` → 로고는 왼쪽, 햄버거는 오른쪽
+  - `.menu-btn`: `display: none` → `flex` → 햄버거 버튼이 보임
+  - `.gnb`: `display: none`, `position: fixed` → 메뉴가 숨겨지고, 열리면 헤더 아래 화면을 덮음
+  - `.gnb.open`: `display: flex` → `open`이 붙으면 메뉴가 보임
+  - `.gnb-list`: `flex-direction: column` → 메뉴가 가로에서 세로로 바뀜
+- 햄버거를 누르면 `js/main.js`에서 `gnb.classList.toggle('open')`으로 메뉴가 열리고 닫힘
