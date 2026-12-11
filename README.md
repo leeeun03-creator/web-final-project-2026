@@ -38,6 +38,12 @@
   |---|---|---|---|
   | <img src="readme-img/wf-index-pc.png" width="260" alt="메인 PC 와이어프레임"> | <img src="readme-img/wf-index-mobile.png" width="110" alt="메인 모바일 와이어프레임"> | <img src="readme-img/wf-contact-pc.png" width="260" alt="예약 PC 와이어프레임"> | <img src="readme-img/wf-contact-mobile.png" width="110" alt="예약 모바일 와이어프레임"> |
 
+- 완성 화면
+
+  | 메인 PC | 메인 모바일 | 예약 PC | 예약 모바일 |
+  |---|---|---|---|
+  | <img src="readme-img/site-index-pc.jpg" width="260" alt="메인 PC 완성 화면"> | <img src="readme-img/site-index-mobile.jpg" width="110" alt="메인 모바일 완성 화면"> | <img src="readme-img/site-contact-pc.jpg" width="260" alt="예약 PC 완성 화면"> | <img src="readme-img/site-contact-mobile.jpg" width="110" alt="예약 모바일 완성 화면"> |
+
 - 색 · 폰트
   - 색: 크림·베이지 바탕 + 브라운, 포인트 연두색(피스타치오)
   - 폰트: Pretendard (로고만 Dongle)
