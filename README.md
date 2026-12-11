@@ -128,3 +128,13 @@ body { background: var(--bg); color: var(--text); }
   - `.gnb.open`: `display: flex` → `open`이 붙으면 메뉴가 보임
   - `.gnb-list`: `flex-direction: column` → 메뉴가 가로에서 세로로 바뀜
 - 햄버거를 누르면 `js/main.js`에서 `gnb.classList.toggle('open')`으로 메뉴가 열리고 닫힘
+
+# 이미지 출처
+
+- 사진 (무료 사진 사이트)
+  - 히어로 · 메뉴 사진: [Pexels](https://www.pexels.com)
+  - 히스토리 · 매장 · 예약 배너 사진: [Unsplash](https://unsplash.com)
+- 직접 만든 것
+  - 로고 · 파비콘 (크루아상 심볼)
+  - 아이콘 (`images/icon` 폴더 SVG)
+  - 매장 안내 지도 (`map.png`, 가상 지도)
