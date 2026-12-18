@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="몽글 빵 픽업 예약 - 원하는 빵과 픽업 날짜를 골라 미리 예약하세요">
+  <title>빵 픽업 예약 | 몽글</title>
+  <link rel="icon" href="images/logo/favicon.ico">
+  <!-- Flatpickr 라이브러리임 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 헤더임 -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="images/logo/symbol-light.svg" alt="" class="logo-img">
+      <span class="logo-text">몽글</span>
+    </a>
+
+    <nav class="gnb">
+      <ul class="gnb-list">
+        <li class="gnb-item"><a href="index.html#home">홈</a></li>
+        <li class="gnb-item"><a href="index.html#history">히스토리</a></li>
+        <li class="gnb-item"><a href="index.html#menu">제품</a></li>
+        <li class="gnb-item"><a href="index.html#store">매장 안내</a></li>
+        <li class="gnb-item"><a href="contact.html" class="active">빵 픽업 예약</a></li>
+      </ul>
+      <!-- 다크모드 버튼임 -->
+      <button type="button" class="theme-btn" aria-label="다크모드 켜기/끄기">
+        <img src="images/icon/moon.svg" alt="" class="moon">
+        <span class="theme-text">다크 모드</span>
+        <span class="switch"></span>
+      </button>
+    </nav>
+
+    <!-- 모바일 햄버거 버튼임 -->
+    <button type="button" class="menu-btn" aria-label="메뉴 열기">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- 페이지 제목 배너임 -->
+    <section class="page-top">
+      <img class="page-top-img" src="images/photo/bread.jpg" alt="">
+      <div class="page-top-text">
+        <p class="page-top-label">RESERVATION</p>
+        <h1 class="page-top-title">빵 픽업 예약</h1>
+        <p class="page-top-desc">예약, 단체 주문, 궁금한 점을 남겨 주세요</p>
+      </div>
+    </section>
+
+    <div class="contact">
+      <!-- 예약 안내임 -->
+      <section class="guide">
+        <h2 class="guide-title">예약 안내</h2>
+        <ol class="guide-list">
+          <li class="guide-item">
+            <span class="guide-num">01</span>
+            <div class="guide-text">
+              <strong class="guide-head">픽업 하루 전까지 예약해 주세요.</strong>
+              <p class="guide-desc">오늘 예약하면 내일부터 받아 갈 수 있어요.</p>
+            </div>
+          </li>
+          <li class="guide-item">
+            <span class="guide-num">02</span>
+            <div class="guide-text">
+              <strong class="guide-head">확인 연락은 영업시간 안에 드려요.</strong>
+              <p class="guide-desc">07:00 – 19:00 사이에 문자로 알려 드려요.</p>
+            </div>
+          </li>
+          <li class="guide-item">
+            <span class="guide-num">03</span>
+            <div class="guide-text">
+              <strong class="guide-head">픽업 10분 전에 준비해 둘게요.</strong>
+              <p class="guide-desc">이름표를 붙여 카운터에 놓아 둘게요.</p>
+            </div>
+          </li>
+          <li class="guide-item">
+            <span class="guide-num">04</span>
+            <div class="guide-text">
+              <strong class="guide-head">단체 주문은 문의 유형을 골라 주세요.</strong>
+              <p class="guide-desc">10개 이상은 이틀 전 예약을 권해요.</p>
+            </div>
+          </li>
+        </ol>
+        <img class="guide-img" src="images/photo/knead.jpg" alt="빵 반죽을 하는 손">
+        <p class="guide-tel">
+          <span class="guide-tel-label">전화 문의</span>
+          <a href="tel:064-000-1234" class="guide-tel-num">064-000-1234</a>
+        </p>
+      </section>
+
+      <!-- 예약 신청서임 -->
+      <section class="form-box">
+        <h2 class="form-title">예약 신청서</h2>
+        <p class="form-desc">* 표시는 꼭 입력해 주세요.</p>
+
+        <form class="form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="name" class="field-label">이름 <span class="req">*</span></label>
+              <input type="text" id="name" class="input" placeholder="홍길동">
+              <p class="msg">이름을 입력해 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="phone" class="field-label">연락처 <span class="req">*</span></label>
+              <input type="tel" id="phone" class="input" placeholder="010-0000-0000">
+              <p class="msg">010-0000-0000 형식으로 입력해 주세요.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email" class="field-label">이메일 <span class="sub">(선택) 예약 확인 메일 받기</span></label>
+            <input type="email" id="email" class="input" placeholder="example@email.com">
+            <p class="msg">이메일 형식이 맞지 않아요.</p>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="type" class="field-label">문의 유형 <span class="req">*</span></label>
+              <select id="type" class="input">
+                <option value="">선택해 주세요</option>
+                <option value="예약">예약</option>
+                <option value="단체 주문">단체 주문</option>
+                <option value="기타">기타</option>
+              </select>
+              <p class="msg">문의 유형을 선택해 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="pickupDate" class="field-label">픽업 날짜 <span class="req">*</span></label>
+              <input type="text" id="pickupDate" class="input" placeholder="날짜를 선택해 주세요">
+              <p class="hint">달력에서 내일부터 고를 수 있어요.</p>
+              <p class="msg">픽업 날짜를 선택해 주세요.</p>
+            </div>
+          </div>
+
+          <!-- 빵 종류 (모달에서 고른 빵이 여기 보일 것임) -->
+          <div class="field">
+            <p class="field-label">빵 종류 (여러 개 선택 가능)</p>
+            <button type="button" class="btn-line pick-btn">
+              <img src="images/icon/plus.svg" alt="" class="icon"> 빵 고르기
+            </button>
+            <div class="pick">
+              <!-- 고른 빵만 show 붙여서 보일 것임 -->
+              <ul class="pick-list">
+                <li class="pick-item">
+                  <img class="pick-img" src="images/photo/salt.jpg" alt="소금빵">
+                  <div class="pick-info">
+                    <div>
+                      <p class="pick-name">소금빵</p>
+                      <p class="pick-num">0개</p>
+                    </div>
+                    <p class="pick-price">0원</p>
+                  </div>
+                </li>
+                <li class="pick-item">
+                  <img class="pick-img" src="images/photo/baguette.jpg" alt="바게트">
+                  <div class="pick-info">
+                    <div>
+                      <p class="pick-name">바게트</p>
+                      <p class="pick-num">0개</p>
+                    </div>
+                    <p class="pick-price">0원</p>
+                  </div>
+                </li>
+                <li class="pick-item">
+                  <img class="pick-img" src="images/photo/crois.jpg" alt="크루아상">
+                  <div class="pick-info">
+                    <div>
+                      <p class="pick-name">크루아상</p>
+                      <p class="pick-num">0개</p>
+                    </div>
+                    <p class="pick-price">0원</p>
+                  </div>
+                </li>
+                <li class="pick-item">
+                  <img class="pick-img" src="images/photo/fig.jpg" alt="무화과 깜빠뉴">
+                  <div class="pick-info">
+                    <div>
+                      <p class="pick-name">무화과 깜빠뉴</p>
+                      <p class="pick-num">0개</p>
+                    </div>
+                    <p class="pick-price">0원</p>
+                  </div>
+                </li>
+                <li class="pick-item">
+                  <img class="pick-img" src="images/photo/scone.jpg" alt="얼그레이 스콘">
+                  <div class="pick-info">
+                    <div>
+                      <p class="pick-name">얼그레이 스콘</p>
+                      <p class="pick-num">0개</p>
+                    </div>
+                    <p class="pick-price">0원</p>
+                  </div>
+                </li>
+                <li class="pick-item">
+                  <img class="pick-img" src="images/photo/milk.jpg" alt="우유 식빵">
+                  <div class="pick-info">
+                    <div>
+                      <p class="pick-name">우유 식빵</p>
+                      <p class="pick-num">0개</p>
+                    </div>
+                    <p class="pick-price">0원</p>
+                  </div>
+                </li>
+              </ul>
+              <p class="pick-total">
+                <span class="pick-count">합계 (0개)</span>
+                <strong class="pick-sum">0원</strong>
+              </p>
+            </div>
+            <p class="hint">예약은 1개 이상, 단체 주문은 10개 이상 골라 주세요.</p>
+            <p class="msg">빵을 1개 이상 골라 주세요.</p>
+          </div>
+
+          <div class="field">
+            <label for="memo" class="field-label">요청사항</label>
+            <textarea id="memo" class="input" placeholder="예) 소금빵은 따로 포장해 주세요."></textarea>
+          </div>
+
+          <button type="submit" class="btn submit-btn">예약 신청하기</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- 푸터임 -->
+  <footer class="footer">
+    <div class="footer-left">
+      <a href="index.html" class="logo">
+        <img src="images/logo/symbol-light.svg" alt="" class="logo-img">
+        <span class="logo-text">몽글</span>
+      </a>
+      <p class="footer-desc">미리 예약하고 픽업하는 동네 빵집</p>
+      <p class="footer-copy">© 2026 몽글 · 가상 브랜드 · 이미지 Unsplash · Pexels 사용</p>
+    </div>
+    <address class="footer-info">
+      제주시 몽글로 12, 1층 (가상)<br>
+      화–금 07:00–19:00 · 토–일 08:00–19:00 · 월 휴무<br>
+      064-000-1234
+    </address>
+  </footer>
+
+  <!-- 빵 고르기 모달임 (바깥 누르면 닫힐 것임) -->
+  <div class="modal bread-modal">
+    <div class="modal-box">
+      <h2 class="modal-title">빵 고르기</h2>
+      <p class="modal-desc">여러 개를 골라도 괜찮아요.</p>
+      <ul class="bread-list">
+        <li class="bread">
+          <img class="bread-img" src="images/photo/salt.jpg" alt="바구니에 담긴 소금빵">
+          <div class="bread-info">
+            <div class="bread-text">
+              <strong class="bread-name">소금빵</strong>
+              <span class="bread-price">3,500원</span>
+            </div>
+            <div class="qty">
+              <button type="button" class="minus" aria-label="소금빵 빼기">−</button>
+              <span class="count">0</span>
+              <button type="button" class="plus" aria-label="소금빵 더하기">+</button>
+            </div>
+          </div>
+        </li>
+        <li class="bread">
+          <img class="bread-img" src="images/photo/baguette.jpg" alt="나무 판 위의 바게트">
+          <div class="bread-info">
+            <div class="bread-text">
+              <strong class="bread-name">바게트</strong>
+              <span class="bread-price">4,000원</span>
+            </div>
+            <div class="qty">
+              <button type="button" class="minus" aria-label="바게트 빼기">−</button>
+              <span class="count">0</span>
+              <button type="button" class="plus" aria-label="바게트 더하기">+</button>
+            </div>
+          </div>
+        </li>
+        <li class="bread">
+          <img class="bread-img" src="images/photo/crois.jpg" alt="도마 위의 크루아상">
+          <div class="bread-info">
+            <div class="bread-text">
+              <strong class="bread-name">크루아상</strong>
+              <span class="bread-price">4,200원</span>
+            </div>
+            <div class="qty">
+              <button type="button" class="minus" aria-label="크루아상 빼기">−</button>
+              <span class="count">0</span>
+              <button type="button" class="plus" aria-label="크루아상 더하기">+</button>
+            </div>
+          </div>
+        </li>
+        <li class="bread">
+          <img class="bread-img" src="images/photo/fig.jpg" alt="무화과 깜빠뉴 조각">
+          <div class="bread-info">
+            <div class="bread-text">
+              <strong class="bread-name">무화과 깜빠뉴</strong>
+              <span class="bread-price">6,800원</span>
+            </div>
+            <div class="qty">
+              <button type="button" class="minus" aria-label="무화과 깜빠뉴 빼기">−</button>
+              <span class="count">0</span>
+              <button type="button" class="plus" aria-label="무화과 깜빠뉴 더하기">+</button>
+            </div>
+          </div>
+        </li>
+        <li class="bread">
+          <img class="bread-img" src="images/photo/scone.jpg" alt="얼그레이 스콘">
+          <div class="bread-info">
+            <div class="bread-text">
+              <strong class="bread-name">얼그레이 스콘</strong>
+              <span class="bread-price">3,800원</span>
+            </div>
+            <div class="qty">
+              <button type="button" class="minus" aria-label="얼그레이 스콘 빼기">−</button>
+              <span class="count">0</span>
+              <button type="button" class="plus" aria-label="얼그레이 스콘 더하기">+</button>
+            </div>
+          </div>
+        </li>
+        <li class="bread">
+          <img class="bread-img" src="images/photo/milk.jpg" alt="우유 식빵">
+          <div class="bread-info">
+            <div class="bread-text">
+              <strong class="bread-name">우유 식빵</strong>
+              <span class="bread-price">5,500원</span>
+            </div>
+            <div class="qty">
+              <button type="button" class="minus" aria-label="우유 식빵 빼기">−</button>
+              <span class="count">0</span>
+              <button type="button" class="plus" aria-label="우유 식빵 더하기">+</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <div class="modal-foot">
+        <p class="modal-count"><strong class="select-num">0개 선택</strong> <span class="select-text"></span></p>
+        <button type="button" class="btn done-btn">선택 완료</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 예약 접수 모달임 -->
+  <div class="modal done-modal">
+    <div class="modal-box">
+      <img class="done-icon" src="images/icon/check.svg" alt="">
+      <h2 class="modal-title">예약 신청이 접수되었어요!</h2>
+      <p class="modal-desc">영업시간 안에 문자로 연락드릴게요.</p>
+      <dl class="summary">
+        <div class="summary-row">
+          <dt>이름</dt>
+          <dd class="sum-name"></dd>
+        </div>
+        <div class="summary-row">
+          <dt>픽업 날짜</dt>
+          <dd class="sum-date"></dd>
+        </div>
+        <div class="summary-row">
+          <dt>빵</dt>
+          <dd class="sum-bread"></dd>
+        </div>
+        <div class="summary-row total">
+          <dt>합계</dt>
+          <dd class="sum-total"></dd>
+        </div>
+      </dl>
+      <button type="button" class="btn ok-btn">확인</button>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ko.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

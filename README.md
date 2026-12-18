@@ -32,6 +32,18 @@
   - 빵 종류: '빵 고르기' 버튼 → 모달에서 빵마다 − / + 로 수량 선택
   - 고른 빵은 신청서에 카드(사진, 이름, 수량, 금액)와 합계로 표시, 수정은 모달에서만
   - 예약 신청: 실제 전송 없이, 입력이 다 맞으면 성공 모달
+- 와이어프레임 (Figma)
+
+  | 메인 PC | 메인 모바일 | 예약 PC | 예약 모바일 |
+  |---|---|---|---|
+  | <img src="readme-img/wf-index-pc.png" width="260" alt="메인 PC 와이어프레임"> | <img src="readme-img/wf-index-mobile.png" width="110" alt="메인 모바일 와이어프레임"> | <img src="readme-img/wf-contact-pc.png" width="260" alt="예약 PC 와이어프레임"> | <img src="readme-img/wf-contact-mobile.png" width="110" alt="예약 모바일 와이어프레임"> |
+
+- 완성 화면
+
+  | 메인 PC | 메인 모바일 | 예약 PC | 예약 모바일 |
+  |---|---|---|---|
+  | <img src="readme-img/site-index-pc.jpg" width="260" alt="메인 PC 완성 화면"> | <img src="readme-img/site-index-mobile.jpg" width="110" alt="메인 모바일 완성 화면"> | <img src="readme-img/site-contact-pc.jpg" width="260" alt="예약 PC 완성 화면"> | <img src="readme-img/site-contact-mobile.jpg" width="110" alt="예약 모바일 완성 화면"> |
+
 - 색 · 폰트
   - 색: 크림·베이지 바탕 + 브라운, 포인트 연두색(피스타치오)
   - 폰트: Pretendard (로고만 Dongle)
@@ -43,6 +55,8 @@
 - Flatpickr (픽업 날짜)
   - 날짜를 직접 치지 않고 달력에서 고를 수 있어서
   - 하루 전 예약이라 오늘까지는 못 고르고 내일부터 고르게 막을 수 있어서
+- AOS (메인 섹션 스크롤 효과)
+  - 스크롤을 내리면 섹션이 아래에서 부드럽게 올라와서 빵집 소개를 차례로 보여 주려고
 
 ## 4. 필수 요건 배치 계획
 
@@ -62,10 +76,67 @@
   - 빵 선택 모달은 '선택 완료' 버튼이나 바깥 어두운 부분, 성공 모달은 '확인' 버튼을 누르면 닫힘
 - 폼 에러 확인
   - 필수: 이름, 연락처, 문의 유형, 픽업 날짜
-  - 이름은 2글자 이상, 한글·영어만
+  - 이름은 2글자 이상
   - 연락처는 010-0000-0000 형식 검사
   - 이메일은 입력했을 때만 형식 검사
   - 빵은 예약이면 1개 이상, 단체 주문이면 10개 이상
   - 틀리면 입력칸 아래에 빨간 에러 문구
 - 라이브러리
-  - 메인 히어로 Swiper, 문의 페이지 픽업 날짜 Flatpickr
+  - 메인 히어로 Swiper, 메인 섹션 스크롤 효과 AOS, 문의 페이지 픽업 날짜 Flatpickr
+
+# 코드 설명
+
+## 문항 1. 다크모드 토글 흐름
+
+```js
+// js/main.js
+const themeBtn = document.querySelector('.theme-btn');
+const body = document.querySelector('body');
+
+themeBtn.addEventListener('click', function () {
+  body.classList.toggle('dark-mode');
+});
+```
+
+1. **이벤트**: 헤더의 `.theme-btn` 버튼을 `querySelector`로 찾아 `themeBtn`에 담고, `addEventListener`로 `click` 이벤트를 연결함
+2. **함수**: 버튼을 누르면 익명 함수가 실행되고, 그 안에서 `body.classList.toggle('dark-mode')`를 실행함
+3. **클래스 변화**: `toggle`은 body에 `dark-mode`가 없으면 붙이고, 있으면 뗌
+4. **CSS 연결**: `css/style.css`의 `:root`에 라이트 색 변수(`--bg`, `--text` 등)를 두고, `body.dark-mode`에 같은 변수를 다크 색으로 다시 정함. 요소들은 `var(--bg)`처럼 변수로 색을 쓰기 때문에 `dark-mode`가 붙으면 화면 색이 한 번에 바뀜
+
+```css
+:root { --bg: #FFF8EF; --text: #3B2A20; }
+body.dark-mode { --bg: #1C1A18; --text: #F3EEE8; }
+body { background: var(--bg); color: var(--text); }
+```
+
+## 문항 2. 반응형 영역: 모바일 헤더 메뉴
+
+```html
+<header class="header">
+  <a href="index.html" class="logo">...</a>
+  <nav class="gnb">
+    <ul class="gnb-list">...</ul>
+    <button type="button" class="theme-btn">...</button>
+  </nav>
+  <button type="button" class="menu-btn">...</button>
+</header>
+```
+
+- PC에선 `.header` 안에 로고, 메뉴(`.gnb`), 다크모드 버튼이 한 줄로 보이고 햄버거(`.menu-btn`)는 `display: none`으로 숨김
+- `@media (max-width: 767px)`에서 바뀌는 속성
+  - `.header`: `height` 80px → 64px, `justify-content: space-between` → 로고는 왼쪽, 햄버거는 오른쪽
+  - `.menu-btn`: `display: none` → `flex` → 햄버거 버튼이 보임
+  - `.gnb`: `display: none`, `position: fixed` → 메뉴가 숨겨지고, 열리면 헤더 아래 화면을 덮음
+  - `.gnb.open`: `display: flex` → `open`이 붙으면 메뉴가 보임
+  - `.gnb-list`: `flex-direction: column` → 메뉴가 가로에서 세로로 바뀜
+- 햄버거를 누르면 `js/main.js`에서 `gnb.classList.toggle('open')`으로 메뉴가 열리고 닫힘
+
+# 이미지 출처
+
+- 사진 (무료 사진 사이트)
+  - 히어로 · 메뉴 사진: [Pexels](https://www.pexels.com)
+  - 히스토리 · 매장 · 예약 배너 사진: [Unsplash](https://unsplash.com)
+- 직접 만든 것
+  - 로고 · 파비콘 (크루아상 심볼)
+  - 아이콘 (`images/icon` 폴더 SVG)
+  - 매장 안내 지도 (`map.png`, 가상 지도)
